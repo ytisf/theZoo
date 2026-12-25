@@ -38,3 +38,11 @@ pip-log.txt
 
 imports/*.pyd
 imports/*.pyc
+
+# SQLite transient sidecar files (journal / shared-memory / WAL)
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal
