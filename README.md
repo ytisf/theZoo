@@ -4,7 +4,7 @@
 [![GitHub stars](https://img.shields.io/github/stars/ytisf/theZoo.svg?style=social&label=Star&maxAge=2592000)](https://GitHub.com/ytisf/theZoo/stargazers/)
 [![made-with-python](https://img.shields.io/badge/Made%20with-Python-1f425f.svg)](https://www.python.org/)
 
-> **378 indexed samples** · **Since 2014** · CLI, desktop and web interfaces
+> **386 indexed samples** · **Since 2014** · CLI, desktop and web interfaces
 
 ![theZoo web dashboard](docs/screenshots/streamlit-screenshot.png)
 
@@ -187,6 +187,11 @@ You can also find more information in [LICENSE.md](LICENSE.md).
 - [x] Sorry ransomware (NemesIIS deployment).
 - [x] Lindnor backdoor and a BYOVD security-killer from the same Anubis attack.
 - [x] UCX loader from the pyxcp supply-chain compromise.
+- [x] FishMonger SprySOCKS Windows backdoor kit and its kernel driver loader.
+- [x] HoneyMyte (Mustang Panda) CoolClient kernel rootkit and companion DLL.
+- [x] Copper Dragon SparrowShell Linux backdoor.
+- [x] Two Turla CerealLoader variants targeting Microsoft Exchange.
+- [x] Volant Manticore macro backdoor document.
 
 **Interfaces**
 - [x] Redesigned web dashboard with filters, paging, sample details and downloads.
