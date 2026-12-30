@@ -59,7 +59,7 @@ footer p{margin-bottom:8px}footer{margin-top:88px;border-top:1px solid var(--lin
 <div class="hero"><div>
 <p class="kicker">Live specimens · Since 2014</p>
 <h1>the<i>Zoo</i></h1>
-<p class="lede">A living collection of 378 malware samples and sources, caged in encrypted archives for people who study them.</p>
+<p class="lede">A living collection of 386 malware samples and sources, caged in encrypted archives for people who study them.</p>
 <div class="actions"><a class="btn main" href="https://github.com/ytisf/theZoo">Enter the repository</a><a class="btn" href="#handling">Read the handling rules</a></div>
 </div>
 <div class="term"><header><span>quickstart</span><button type="button" id="copy">Copy</button></header>
@@ -68,18 +68,24 @@ footer p{margin-bottom:8px}footer{margin-top:88px;border-top:1px solid var(--lin
 <s>$</s> pip install -r requirements.txt
 <s>$</s> python theZoo.py -t ransomware</pre></div></div>
 <div class="warn" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3zM12 10v5M12 18v.5"/></svg><div><strong>Danger: live malware</strong>These are real, working samples. Open them only in an isolated, disposable virtual machine with no route to the internet.</div></div>
-<section id="enclosures"><h2>The enclosures</h2><p class="sub">378 entries, sorted by kind. Largest eight shown.</p><ul class="stats"><li><div><b>103</b><span>Virus</span><i style="--w:1.00"></i></div></li><li><div><b>72</b><span>APT</span><i style="--w:0.70"></i></div></li><li><div><b>62</b><span>Botnet</span><i style="--w:0.60"></i></div></li><li><div><b>53</b><span>Trojan</span><i style="--w:0.51"></i></div></li><li><div><b>35</b><span>Ransomware</span><i style="--w:0.34"></i></div></li><li><div><b>12</b><span>Exploit kit</span><i style="--w:0.12"></i></div></li><li><div><b>11</b><span>RAT</span><i style="--w:0.11"></i></div></li><li><div><b>6</b><span>Worm</span><i style="--w:0.06"></i></div></li></ul></section>
-<section id="arrivals"><h2>New arrivals</h2><p class="sub">Added in v0.7.1 “Moat”.</p><div class="cards"><article class="card"><header><span>No. 375</span><em class="backdoor">backdoor</em></header>
-<h3>SUOMIRAT</h3><p>Rust backdoor delivered through ClickFix lures, with worm-like spread.</p>
-<dl><dt>Lang</dt><dd>Rust</dd><dt>SHA-256</dt><dd>957b02fe72d0b3f2…</dd></dl></article><article class="card"><header><span>No. 376</span><em class="ransomware">ransomware</em></header>
-<h3>Sorry</h3><p>Memory-only .NET ransomware staged on internet-facing IIS servers.</p>
-<dl><dt>Lang</dt><dd>C#</dd><dt>SHA-256</dt><dd>8320455a877c7ed5…</dd></dl></article><article class="card"><header><span>No. 377</span><em class="backdoor">backdoor</em></header>
-<h3>Lindnor</h3><p>Custom backdoor seen on SQL Server hosts in an Anubis intrusion.</p>
-<dl><dt>Lang</dt><dd>C++</dd><dt>SHA-256</dt><dd>26e2b4ae423aa526…</dd></dl></article><article class="card"><header><span>No. 378</span><em class="tool">tool</em></header>
-<h3>KillArray</h3><p>Vulnerable-driver toolkit that shuts down security products.</p>
-<dl><dt>Lang</dt><dd>C</dd><dt>SHA-256</dt><dd>6c635b66d4a3e7a1…</dd></dl></article><article class="card"><header><span>No. 379</span><em class="backdoor">backdoor</em></header>
-<h3>UCX Loader</h3><p>Windows loader spread through a compromised PyPI release.</p>
-<dl><dt>Lang</dt><dd>C++</dd><dt>SHA-256</dt><dd>69f6b9815210483c…</dd></dl></article></div></section>
+<section id="enclosures"><h2>The enclosures</h2><p class="sub">386 entries, sorted by kind. Largest eight shown.</p><ul class="stats"><li><div><b>103</b><span>Virus</span><i style="--w:1.00"></i></div></li><li><div><b>80</b><span>APT</span><i style="--w:0.78"></i></div></li><li><div><b>62</b><span>Botnet</span><i style="--w:0.60"></i></div></li><li><div><b>53</b><span>Trojan</span><i style="--w:0.51"></i></div></li><li><div><b>35</b><span>Ransomware</span><i style="--w:0.34"></i></div></li><li><div><b>12</b><span>Exploit kit</span><i style="--w:0.12"></i></div></li><li><div><b>11</b><span>RAT</span><i style="--w:0.11"></i></div></li><li><div><b>6</b><span>Worm</span><i style="--w:0.06"></i></div></li></ul></section>
+<section id="arrivals"><h2>New arrivals</h2><p class="sub">Added in v0.7.1 “Moat”.</p><div class="cards"><article class="card"><header><span>No. 380</span><em class="apt">apt</em></header>
+<h3>SprySOCKS</h3><p>FishMonger backdoor kit with kernel drivers that hide it and divert TCP traffic.</p>
+<dl><dt>Lang</dt><dd>Binary</dd><dt>SHA-256</dt><dd>5084efa3ed485fee…</dd></dl></article><article class="card"><header><span>No. 381</span><em class="apt">apt</em></header>
+<h3>DriverLoader</h3><p>SprySOCKS minifilter driver that maps a second driver into kernel memory.</p>
+<dl><dt>Lang</dt><dd>Binary</dd><dt>SHA-256</dt><dd>87ffdce0487b02e3…</dd></dl></article><article class="card"><header><span>No. 382</span><em class="apt">apt</em></header>
+<h3>CoolClient Rootkit</h3><p>Signed HoneyMyte driver that hides and protects the CoolClient backdoor.</p>
+<dl><dt>Lang</dt><dd>Binary</dd><dt>SHA-256</dt><dd>f317a437a4832a1b…</dd></dl></article><article class="card"><header><span>No. 383</span><em class="apt">apt</em></header>
+<h3>ctxmui.dll</h3><p>Companion DLL from the same HoneyMyte CoolClient campaign.</p>
+<dl><dt>Lang</dt><dd>Binary</dd><dt>SHA-256</dt><dd>94451a62159de8f7…</dd></dl></article><article class="card"><header><span>No. 384</span><em class="apt">apt</em></header>
+<h3>SparrowShell</h3><p>Copper Dragon Linux backdoor from the Sparrow framework.</p>
+<dl><dt>Lang</dt><dd>Binary</dd><dt>SHA-256</dt><dd>700dd917118768ea…</dd></dl></article><article class="card"><header><span>No. 385</span><em class="apt">apt</em></header>
+<h3>CerealLoader</h3><p>Turla loader for an Exchange toolset that takes commands through the victim server.</p>
+<dl><dt>Lang</dt><dd>C#</dd><dt>SHA-256</dt><dd>b08a199964c2df70…</dd></dl></article><article class="card"><header><span>No. 386</span><em class="apt">apt</em></header>
+<h3>CerealLoader II</h3><p>Second Turla loader variant, posing as version.dll.</p>
+<dl><dt>Lang</dt><dd>C#</dd><dt>SHA-256</dt><dd>fb204f0aca52ed02…</dd></dl></article><article class="card"><header><span>No. 387</span><em class="apt">apt</em></header>
+<h3>Homa Document</h3><p>Volant Manticore macro backdoor that hides inside a second Word instance.</p>
+<dl><dt>Lang</dt><dd>VBA</dd><dt>SHA-256</dt><dd>3bae13906b170e3c…</dd></dl></article></div></section>
 <section id="handling"><h2>Handling protocol</h2><p class="sub">Before you open a cage.</p><ol class="proto">
 <li><b>Isolate</b>Use a virtual machine with no network, or a private internal one. Leave guest additions off.</li>
 <li><b>Verify</b>Check the MD5 or SHA hash beside the archive before you unpack it.</li>
