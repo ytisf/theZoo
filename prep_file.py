@@ -46,7 +46,7 @@ def prepare_file(file_path):
     """ prep file from file path for submission
 
     take file name, encrypt in ZIP with password 'infected', create MD5
-    and SHA1 sums and store all of that in a directory of it's own
+    and SHA256 sums and store all of that in a directory of it's own
 
     Arguments:
         file_path {pathlib.Path} -- path object of input file
@@ -63,50 +63,45 @@ def prepare_file(file_path):
 
     # calculating file hashes
     md5sum = hashlib.md5(open(OUTPUT_FOLDER / f'{file_path.name}.zip', 'rb').read()).hexdigest()
-    sha1sum = hashlib.sha1(open(OUTPUT_FOLDER / f'{file_path.name}.zip', 'rb').read()).hexdigest()
+    sha256sum = hashlib.sha256(open(OUTPUT_FOLDER / f'{file_path.name}.zip', 'rb').read()).hexdigest()
 
     # writing file hashes and password to files
     open(OUTPUT_FOLDER / f'{file_path.name}.md5', 'w').write(md5sum)
-    open(OUTPUT_FOLDER / f'{file_path.name}.sha', 'w').write(sha1sum)
+    open(OUTPUT_FOLDER / f'{file_path.name}.sha256', 'w').write(sha256sum)
     open(OUTPUT_FOLDER / f'{file_path.name}.pass', 'w').write(COMPRESSION_PASSWORD)
 
+if __name__ == '__main__':
+    # start timer
+    start_time = time.time()
 
-# start timer
-start_time = time.time()
+    # check if there's a right amount of arguments provided
+    if len(sys.argv) != 2:
+        print_help()
+        exit(1)
 
-# if this file is being imported
-if __name__ != '__main__':
-    print('Error: This file cannot be imported', file=sys.stderr)
-    ImportError('File not importable')
+    # convert input file path into file object
+    try:
+        input_file = pathlib.Path(sys.argv[1])
+    except Exception:
+        print('Error: input file format invalid', file=sys.stderr)
 
-# check if there's a right amount of arguments provided
-if len(sys.argv) != 2:
-    print_help()
-    exit(1)
+    # input file validity check
+    if not input_file.is_file():
+        print_help()
+        print(f'Seems like {str(input_file)} is not a file', file=sys.stderr)
+        exit(1)
 
-# convert input file path into file object
-try:
-    input_file = pathlib.Path(sys.argv[1])
-except Exception:
-    print('Error: input file format invalid', file=sys.stderr)
+    # zip file
+    try:
+        prepare_file(input_file)
+    except Exception:
+        print('Unexpected exception has been caught')
+        print('Compression has failed')
+        print('Please report the following error message to us so we can fix it')
+        traceback.print_exc()
+        exit(1)
 
-# input file validity check
-if not input_file.is_file():
-    print_help()
-    print(f'Seems like {str(input_file)} is not a file', file=sys.stderr)
-    exit(1)
-
-# zip file
-try:
-    prepare_file(input_file)
-except Exception:
-    print('Unexpected exception has been caught')
-    print('Compression has failed')
-    print('Please report the following error message to us so we can fix it')
-    traceback.print_exc()
-    exit(1)
-
-print('Script finished')
-print(f'Time taken: {round((time.time() - start_time), 5)} seconds')
-print('Please don\'t forget to add details to "conf/maldb.db" and placing the folder in the appropriate directory')
-print('Thanks for helping us to get this accessible to everyone')
+    print('Script finished')
+    print(f'Time taken: {round((time.time() - start_time), 5)} seconds')
+    print('Please don\'t forget to add the sample to "conf/maldb.db" and place the folder in the appropriate directory')
+    print('Thanks for helping us to get this accessible to everyone')

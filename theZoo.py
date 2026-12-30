@@ -27,13 +27,13 @@ from imports.eula_handler import EULA
 from imports.globals import vars
 from imports.terminal_handler import Controller
 from imports import db_handler
+from imports.colors import red
 
-__version__ = "0.7.1 Moat"
-__codename__ = "Moat"
+from imports.globals import __version__, __codename__, __maintainer__
+
 __appname__ = "theZoo"
 __authors__ = ["Yuval Nativ", "Shahak Shalev", "Lahad Ludar", "5Fingers", "Harsh Raj Singhania"]
 __licensev__ = "GPL v3.0"
-__maintainer = "Yuval Nativ & Shahak Shalev"
 __status__ = "Beta"
 
 
@@ -52,7 +52,12 @@ def main():
 
     def getArgvs():
         parser = OptionParser()
-        parser = OptionParser()
+        parser.add_option("-s", "--search", dest="search_terms", default=[],
+                          help="Text in the name, version, author, tags or folder. Repeat to narrow.", action="append")
+        parser.add_option("-t", "--type", dest="type_terms", default=[],
+                          help="Malware type, e.g. virus, trojan, ransomware, backdoor, tool. Repeat for alternatives.", action="append")
+        parser.add_option("-p", "--language", dest="lang_terms", default=[],
+                          help="Programming language, e.g. c, cpp, asm, bin, java, vb, php. Repeat for alternatives.", action="append")
         parser.add_option("-f", "--filter", dest="mal_filter", default=[],
                           help="Filter the malwares.", action="append")
         parser.add_option("-u", "--update", dest="update_bol", default=0,
@@ -77,7 +82,7 @@ def main():
     # Check if update flag is on
     if arguments.update_bol == 1:
         a = Updater()
-        with open('conf/db.ver', 'r') as f:
+        with open(vars.maldb_ver_file, 'r') as f:
             a.update_db(f.readline())
         sys.exit(1)
 
@@ -91,10 +96,21 @@ def main():
         bannerHandler.print_license()
         sys.exit(1)
 
-    if len(arguments.mal_filter) > 0:
+    # Search path: trigger when ANY search-type flag is present
+    flags = (arguments.search_terms, arguments.type_terms,
+             arguments.lang_terms, arguments.mal_filter)
+    if any(flags):
         manySearch = manysearches.MuchSearch()
         print(vars.maldb_banner)
-        manySearch.sort(arguments.mal_filter)
+        # -f alone keeps its original freestyle behaviour
+        if arguments.mal_filter and not any(flags[:3]):
+            manySearch.sort(arguments.mal_filter)
+        else:
+            rows = manySearch.find(*flags)
+            if rows:
+                manySearch.print_payloads(rows)
+            else:
+                print(red("[!]") + " No malware matched those flags :(\n")
         sys.exit(1)
 
     # Initiate normal run. No arguments given.

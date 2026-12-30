@@ -36,7 +36,6 @@ class EULA:
             return 0
 
     def prompt_eula(self):
-        globals.init()
         os.system('cls' if os.name == 'nt' else 'clear')
         notice = '_____________________________________________________________________________\n'
         notice += '|                 ATTENTION!!! ATTENTION!!! ATTENTION!!!                    |\n'

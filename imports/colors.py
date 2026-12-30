@@ -13,49 +13,49 @@ WHITE = ''
 MAGENTA = ''
 UNDERLINE = ''
 
-if os.name is not 'nt':
-	PURPLE = '\033[95m'
-	BLUE = '\033[94m'
-	GREEN = '\033[92m'
-	YELLOW = '\033[93m'
-	RED = '\033[91m'
-	WHITE = '\033[0m'
-	MAGENTA = '\033[35m'
-	BOLD = '\033[01m'
-	UNDERLINE = '\033[04m'
+if os.name != 'nt':
+    PURPLE = '\033[95m'
+    BLUE = '\033[94m'
+    GREEN = '\033[92m'
+    YELLOW = '\033[93m'
+    RED = '\033[91m'
+    WHITE = '\033[0m'
+    MAGENTA = '\033[35m'
+    BOLD = '\033[01m'
+    UNDERLINE = '\033[04m'
 
 else:
-	PURPLE = ''
-	BLUE = ''
-	GREEN = ''
-	YELLOW = ''
-	RED = ''
-	WHITE = ''
-	MAGENTA = ''
-	BOLD = ''
-	UNDERLINE = ''
+    PURPLE = ''
+    BLUE = ''
+    GREEN = ''
+    YELLOW = ''
+    RED = ''
+    WHITE = ''
+    MAGENTA = ''
+    BOLD = ''
+    UNDERLINE = ''
 
 
 def bold(str):
-	return BOLD + str + WHITE
+    return BOLD + str + WHITE
 
 def underline(str):
-	return UNDERLINE + str + WHITE
+    return UNDERLINE + str + WHITE
 
 def purple(str):
-	return PURPLE + str + WHITE
+    return PURPLE + str + WHITE
 
 def blue(str):
-	return BLUE + str + WHITE
+    return BLUE + str + WHITE
 
 def green(str):
-	return GREEN + str + WHITE
+    return GREEN + str + WHITE
 
 def red(str):
-	return RED + str + WHITE
+    return RED + str + WHITE
 
 def yellow(str):
-	return YELLOW + str + WHITE
+    return YELLOW + str + WHITE
 
 def white(str):
-	return WHITE + str + WHITE
+    return WHITE + str + WHITE

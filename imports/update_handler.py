@@ -17,21 +17,17 @@
 	# along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 import sys
+import os
+import tempfile
+import shutil
 
-from os import remove, rename
-
-# Compatilibility to Python3
-if sys.version_info.major == 3:
-	from urllib.request import urlopen
-elif sys.version_info.major == 2:
-	from urllib2 import urlopen
-	import urllib2
-else:
-	sys.stderr.write("What kind of sorcery is this?!\n")
+# Python 3 only (Python 2 branch removed)
+from urllib.request import urlopen
 
 from imports import globals
 from imports import db_handler
 from imports.colors import *
+
 
 class Updater:
 
@@ -52,13 +48,14 @@ class Updater:
 
 	def update_db(self, curr_db_version):
 		'''
-		Just update the database from GitHub
-		:return:
+		Update the database from GitHub. Downloads to a temp file first
+		and only replaces the live DB on success. Returns True on success,
+		False on failure (or when already up-to-date).
 		'''
 		if globals.vars.DEBUG_LEVEL == 1:
 			print(locals())
 		response = urlopen(
-			globals.vars.giturl_dl + globals.vars.maldb_ver_file)
+			globals.vars.giturl_dl + globals.vars.ver_repo_path)
 		new_maldb_ver = response.read().decode("utf-8").strip()
 		if new_maldb_ver == curr_db_version:
 			print(green('[+]') + " theZoo is up to date.\n" + green('[+]') + " You are at " + new_maldb_ver + " which is the latest version.")
@@ -67,20 +64,37 @@ class Updater:
 		print(red('[+]') + " A newer version is available: " + new_maldb_ver + "!")
 		print(red('[+]') + " Updating...")
 
-		# Get the new DB and update it
+		# Download next to the live DB so the final swap stays on one filesystem
+		tmp_path = None
+		try:
+			tmp_fd, tmp_path = tempfile.mkstemp(
+				dir=os.path.dirname(globals.vars.db_path), suffix='.db.tmp')
+			os.close(tmp_fd)
 
-		self.download_from_repo(globals.vars.db_path)
-		self.db.close_connection()
-		remove(globals.vars.db_path)
-		rename("maldb.db", globals.vars.db_path)
-		self.db.renew_connection()
+			if not self.download_from_repo(globals.vars.db_repo_path, tmp_file=tmp_path):
+				print(red('[!]') + " Download failed. Keeping existing DB.")
+				return False
 
-		# Write the new DB version into the file
+			if os.path.exists(globals.vars.db_path):
+				shutil.copymode(globals.vars.db_path, tmp_path)
 
-		f = open(globals.vars.maldb_ver_file, 'w')
-		f.write(new_maldb_ver)
-		f.close()
-		return
+			# Close first so SQLite flushes its WAL into the old file
+			self.db.close_connection()
+			# os.replace is atomic: the live DB is never absent
+			os.replace(tmp_path, globals.vars.db_path)
+
+			with open(globals.vars.maldb_ver_file, 'w') as f:
+				f.write(new_maldb_ver)
+
+			return True
+
+		except Exception as e:
+			print(red('[!]') + " Update failed ({0}). Keeping existing DB.".format(e))
+			return False
+		finally:
+			if tmp_path and os.path.exists(tmp_path):
+				os.remove(tmp_path)
+			self.db.renew_connection()
 
 	def get_malware(self, id):
 
@@ -95,14 +109,16 @@ class Updater:
 			return False
 		if self.download_from_repo(loc, '.md5') is False:
 			return False
-		if self.download_from_repo(loc, '.sha256') is False:
+		# Older samples only ship a SHA1 (.sha) file
+		if (self.download_from_repo(loc, '.sha256') is False
+				and self.download_from_repo(loc, '.sha') is False):
 			return False
 		print(bold(green("[+]")) + " Successfully downloaded a new friend.\n")
 
-	def download_from_repo(self, filepath, suffix=''):
+	def download_from_repo(self, filepath, suffix='', tmp_file=None):
 		if globals.vars.DEBUG_LEVEL == 1:
 			print(locals())
-		
+
 		file_name = filepath.rsplit('/')[-1] + suffix
 
 		# Dirty way to check if we're downloading a malware
@@ -117,8 +133,11 @@ class Updater:
 			print(bold(red("[!]")) + " Probably path name in git vs. sqlite does not match.")
 			print(bold(red("[!]")) + " Please try and go to %s or report the malware ID so we can fix it." % url)
 			return False
-		
-		f = open(file_name, 'wb')
+
+		# Write to tmp_file (caller-chosen) instead of hardcoded CWD filename
+		dst = tmp_file if tmp_file else file_name
+
+		f = open(dst, 'wb')
 		meta = u.info()
 		file_size = int(meta.get("Content-Length", 0))
 		print("Downloading: %s Bytes: %s" % (file_name, file_size))
@@ -131,9 +150,12 @@ class Updater:
 			file_size_dl += len(buffer)
 			f.write(buffer)
 			status = r"%10d  [%3.2f%%]" % (
-				file_size_dl, file_size_dl * 100. / file_size)
+				file_size_dl, file_size_dl * 100. / file_size) if file_size else r"%10d" % file_size_dl
 			status = status + chr(8) * (len(status) + 1)
 			sys.stdout.write('\r' + status)
 		f.close()
 		print("\n")
+		if file_size_dl < file_size:
+			print(bold(red("[!]")) + " Download was cut short.")
+			return False
 		return True

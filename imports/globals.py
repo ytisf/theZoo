@@ -18,31 +18,14 @@
 import sys
 import os
 import random
+from pathlib import Path
 
-class init:
+# Everything is resolved from the repository root, so any working directory works
+REPO_ROOT = Path(__file__).resolve().parent.parent
 
-    def init(self):
-        # Global Variables
-        version = "0.7.1 Moat"
-        appname = "theZoo"
-        codename = "Moat"
-        authors = "Yuval Nativ, Lahad Ludar, 5fingers"
-        maintainers = [ "Shahak Shalev", "Yuval Nativ" ]
-        github_add = "https://www.github.com/ytisf/theZoo"
-        licensev = "GPL v3.0"
-        fulllicense = appname + " Copyright (C) 2016 " + authors + "\n"
-        fulllicense += "This program comes with ABSOLUTELY NO WARRANTY; for details type '" + \
-            sys.argv[0] + " -w'.\n"
-        fulllicense += "This is free software, and you are welcome to redistribute it."
-
-        usage = '\nUsage: ' + sys.argv[0] + \
-            ' -s search_query -t trojan -p vb\n\n'
-        usage += 'The search engine can search by regular search or using specified arguments:\n\nOPTIONS:\n   -h  --help\t\tShow this message\n   -t  --type\t\tMalware type, can be virus/trojan/botnet/spyware/ransomeware.\n   -p  --language\tProgramming language, can be c/cpp/vb/asm/bin/java.\n   -u  --update\t\tUpdate malware index. Rebuilds main CSV file. \n   -s  --search\t\tSearch query for name or anything. \n   -v  --version\tPrint the version information.\n   -w\t\t\tPrint GNU license.\n'
-
-        conf_folder = 'conf'
-        eula_file = conf_folder + '/eula_run.conf'
-        maldb_ver_file = conf_folder + '/db.ver'
-        giturl = 'https://github.com/ytisf/theZoo/blob/master'
+__version__ = "0.7.1"
+__codename__ = "Moat"
+__maintainer__ = "Yuval Nativ & Shahak Shalev"
 
 
 ##########################################################
@@ -64,7 +47,7 @@ class Completer:
 
 
 class vars:
-    version = "0.7.1 'Moat'"
+    version = f"{__version__} '{__codename__}'"
     appname = "Malware DB"
     authors = "Yuval Nativ, Lahad Ludar, 5fingers"
     maintainers = [ "Shahak Shalev", "Yuval Nativ" ]
@@ -96,20 +79,27 @@ class vars:
         ("platform", ("win32", "win64", "android", "ios", "mac", "*nix32", "*nix64", "symbian")),
         ("language", ("c", "cpp", "asm", "bin", "java", "apk", "vb", "php"))]
 
-    conf_folder = 'conf'
-    eula_file = conf_folder + '/eula_run.conf'
-    maldb_ver_file = conf_folder + '/db.ver'
-    db_path = conf_folder + "/maldb.db"
+    conf_folder = str(REPO_ROOT / 'conf')
+    eula_file = str(REPO_ROOT / 'conf' / 'eula_run.conf')
+    maldb_ver_file = str(REPO_ROOT / 'conf' / 'db.ver')
+    db_path = str(REPO_ROOT / 'conf' / 'maldb.db')
+
     giturl_dl = 'https://github.com/ytisf/theZoo/raw/master/'
+    # Paths inside the GitHub repository, for URLs (never local absolute paths)
+    ver_repo_path = 'conf/db.ver'
+    db_repo_path = 'conf/maldb.db'
     giturl = 'https://github.com/ytisf/theZoo'
 
-    with open(maldb_ver_file, 'r') as f:
-        db_ver = f.read()
+    try:
+        with open(maldb_ver_file, 'r') as f:
+            db_ver = f.read()
+    except OSError:
+        db_ver = "UNKNOWN"
 
     # ASCII Art is a must...
     screen = random.randrange(1, 6)
 
-    if screen is 1:
+    if screen == 1:
         maldb_banner = "\n"
         maldb_banner += "        sMMs              oMMy      \n"
         maldb_banner += "        :ooooo/        /ooooo:      \n"
@@ -127,49 +117,49 @@ class vars:
         maldb_banner += "                                 maintained by: " + ', '.join(maintainers) + "\n"
         maldb_banner += "                                 github: " + giturl + "\n\n"
 
-    elif screen is 2:
+    elif screen == 2:
         maldb_banner = "           ____.----. \n"
-        maldb_banner += " ____.----'          \ \n"
-        maldb_banner += "  \                    \ \ttheZoo " + version + "\n"
-        maldb_banner += "    \          ____.----'`--.__ \t" + giturl + "\n"
-        maldb_banner += "     \___.----'          |     `--.____\n"
-        maldb_banner += "    /`-._                |       __.-' \ \n"
-        maldb_banner += "   /     `-._            ___.---'       \ \n"
-        maldb_banner += "  /          `-.____.---'                \ \n"
-        maldb_banner += " '_         /   |   \            __.--'--'\n"
-        maldb_banner += "   `-._    /    |    \     __.--'     |\n"
-        maldb_banner += "     | `-./     |     \_.-'           |\n"
+        maldb_banner += " ____.----'          \\ \n"
+        maldb_banner += "  \\                    \\ \ttheZoo " + version + "\n"
+        maldb_banner += "    \\          ____.----'`--.__ \t" + giturl + "\n"
+        maldb_banner += "     \\___.----'          |     `--.____\n"
+        maldb_banner += "    /`-._                |       __.-' \\ \n"
+        maldb_banner += "   /     `-._            ___.---'       \\ \n"
+        maldb_banner += "  /          `-.____.---'                \\ \n"
+        maldb_banner += " '_         /   |   \\            __.--'--'\n"
+        maldb_banner += "   `-._    /    |    \\     __.--'     |\n"
+        maldb_banner += "     | `-./     |     \\_.-'           |\n"
         maldb_banner += "     |          |                     |\n"
         maldb_banner += "     |          |      Free Malwares  |\n"
         maldb_banner += "     |          |          & Hugs     |\n"
         maldb_banner += "_____|          |                     |______\n"
-        maldb_banner += "     `-.        |  /\              _.-'\n"
+        maldb_banner += "     `-.        |  /\\              _.-'\n"
         maldb_banner += "        `-.     |  || UP    __..--'\n"
         maldb_banner += "           `-.  |      __.-'\n"
         maldb_banner += "              `-|__.--'\n"
 
-    elif screen is 3:
+    elif screen == 3:
         maldb_banner = "           __  ___      __                               ____  ____\n"
-        maldb_banner += "          /  |/  /___ _/ /      ______ _________        / __ \/ __ )\n"
-        maldb_banner += "         / /|_/ / __ `/ / | /| / / __ `/ ___/ _ \______/ / / / __ |\n"
+        maldb_banner += "          /  |/  /___ _/ /      ______ _________        / __ \\/ __ )\n"
+        maldb_banner += "         / /|_/ / __ `/ / | /| / / __ `/ ___/ _ \\______/ / / / __ |\n"
         maldb_banner += "        / /  / / /_/ / /| |/ |/ / /_/ / /  /  __/_____/ /_/ / /_/ /\n"
-        maldb_banner += "       /_/  /_/\__,_/_/ |__/|__/\__,_/_/   \___/     /_____/_____/\n\n"
+        maldb_banner += "       /_/  /_/\\__,_/_/ |__/|__/\\__,_/_/   \\___/     /_____/_____/\n\n"
         maldb_banner += "                                version: " + version + "\n"
         maldb_banner += "                                db_version: " + db_ver + "\n"
         maldb_banner += "                                built by: " + authors + "\n"
         maldb_banner += "                                maintained by: " + ', '.join(maintainers) + "\n"
         maldb_banner += "                                github: " + giturl + "\n\n"
 
-    elif screen is 4:
+    elif screen == 4:
         maldb_banner = "\n"
         maldb_banner += ".       ..       .\n"
-        maldb_banner += "|\      ||      /|\n"
-        maldb_banner += "| \     ||     / |\n"
-        maldb_banner += "|  \    ||    /  |\n"
-        maldb_banner += "|  :\___JL___/   |\n"
+        maldb_banner += "|\\      ||      /|\n"
+        maldb_banner += "| \\     ||     / |\n"
+        maldb_banner += "|  \\    ||    /  |\n"
+        maldb_banner += "|  :\\___JL___/   |\n"
         maldb_banner += "|  :|##XLJ: :|   |\n"
-        maldb_banner += "'\ :|###||: X|  /'\n"
-        maldb_banner += "  \:|###||:X#| /\n"
+        maldb_banner += "'\\ :|###||: X|  /'\n"
+        maldb_banner += "  \\:|###||:X#| /\n"
         maldb_banner += "   |==========|\n"
         maldb_banner += "    |###XXX;;|\n"
         maldb_banner += "    |##XX:: :|\n"
@@ -204,28 +194,28 @@ class vars:
         maldb_banner += "    |##XX:: :|\tmaintained by: " + ', '.join(maintainers) + "\n"
         maldb_banner += "    |##XX:: :|\tgithub: " + giturl + "\n"
         maldb_banner += "    |##,_,: :|\n"
-        maldb_banner += "    |./ T \.:|\n"
+        maldb_banner += "    |./ T \\.:|\n"
         maldb_banner += "    || o|o |:|\n"
         maldb_banner += "    ||  |  |:|\n"
         maldb_banner += "  .============.\n"
         maldb_banner += " .==============.\n"
         maldb_banner += ".================.\n\n"
 
-    elif screen is 5:
+    elif screen == 5:
         maldb_banner = "\n"
         maldb_banner += "_______________________________________\n"
-        maldb_banner += "|\ ___________________________________ /|\n"
+        maldb_banner += "|\\ ___________________________________ /|\n"
         maldb_banner += "| | _                               _ | |\n"
         maldb_banner += "| |(+)        _           _        (+)| |\n"
-        maldb_banner += "| | ~      _--/           \--_      ~ | |\n"
-        maldb_banner += "| |       /  /             \  \       | |\n"
-        maldb_banner += "| |      /  |               |  \      | |\n"
-        maldb_banner += "| |     /   |               |   \     | |\n"
+        maldb_banner += "| | ~      _--/           \\--_      ~ | |\n"
+        maldb_banner += "| |       /  /             \\  \\       | |\n"
+        maldb_banner += "| |      /  |               |  \\      | |\n"
+        maldb_banner += "| |     /   |               |   \\     | |\n"
         maldb_banner += "| |     |   |    _______    |   |     | |\n"
-        maldb_banner += "| |     |   |    \     /    |   |     | |\n"
-        maldb_banner += "| |     \    \_   |   |   _/    /     | |\n"
-        maldb_banner += "| |      \     -__|   |__-     /      | |\n"
-        maldb_banner += "| |       \_                 _/       | |\n"
+        maldb_banner += "| |     |   |    \\     /    |   |     | |\n"
+        maldb_banner += "| |     \\    \\_   |   |   _/    /     | |\n"
+        maldb_banner += "| |      \\     -__|   |__-     /      | |\n"
+        maldb_banner += "| |       \\_                 _/       | |\n"
         maldb_banner += "| |         --__         __--         | |\n"
         maldb_banner += "| |             --|   |--             | |\n"
         maldb_banner += "| |               |   |               | |\n"
@@ -237,7 +227,7 @@ class vars:
         maldb_banner += "| | _             %s                _ | |\n" % version
         maldb_banner += "| |(+)                             (+)| |\n"
         maldb_banner += "| | ~                               ~ | |\n"
-        maldb_banner += "|/ ----------------------------------- \|\n"
+        maldb_banner += "|/ ----------------------------------- \\|\n"
         maldb_banner += "---------------------------------------\n"
         maldb_banner += "\tmaintained by: %s\n" % ', '.join(maintainers)
         maldb_banner += "\tgiturl: %s\n" % giturl

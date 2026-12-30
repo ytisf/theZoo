@@ -1,0 +1,25 @@
+name: CI
+on:
+  push:
+    branches: [master, main, develop]
+  pull_request:
+    branches: [master, main, develop]
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package with web app deps
+        run: pip install -e ".[streamlit]"
+      - name: Install test runner
+        run: pip install pytest
+      - name: Run tests
+        run: pytest -q
